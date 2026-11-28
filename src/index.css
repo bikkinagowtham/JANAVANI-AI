@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-sans: 'Public Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Accessibility Mode Enhancements */
+html.a11y-mode {
+  font-size: 18px;
+}
+
+html.a11y-mode body {
+  line-height: 1.75;
+}
+
+html.a11y-mode button,
+html.a11y-mode a,
+html.a11y-mode input,
+html.a11y-mode select,
+html.a11y-mode textarea {
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Low Internet / Low-Data Mode: strip decorative transitions for lightweight rendering */
+html.low-data-mode *,
+html.low-data-mode *::before,
+html.low-data-mode *::after {
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

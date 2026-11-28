@@ -1,0 +1,6 @@
+{
+  "name": "JANAVANI AI",
+  "description": "Your Voice. Your Language. Your Access. A multilingual, voice-first Indian public assistance platform in Telugu, Hindi, and English.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
